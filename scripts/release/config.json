@@ -11,13 +11,13 @@
     "frontend": {
       "repository": "ghcr.io/csi-foxbyte/regensburg-web-frontend",
       "base": "node:24.22.2-bookworm-slim",
-      "runtimeBase": "nginxinc/nginx-unprivileged:1.30.6-alpine",
+      "runtimeBase": "ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine",
       "packageName": "frontend"
     },
     "adminfrontend": {
       "repository": "ghcr.io/csi-foxbyte/regensburg-web-adminfrontend",
       "base": "node:24.22.2-bookworm-slim",
-      "runtimeBase": "nginxinc/nginx-unprivileged:1.30.6-alpine",
+      "runtimeBase": "ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine",
       "packageName": "base-frontend"
     },
     "backend": {
