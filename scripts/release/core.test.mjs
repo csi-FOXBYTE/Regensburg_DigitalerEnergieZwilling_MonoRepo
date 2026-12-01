@@ -77,7 +77,7 @@ for (const field of ['platform','refreshEpoch']) test(`${field} invalidates ever
   assert(components.every(c => selected[c].changed));
 });
 test('either build or runtime base digest changes invalidate consumers', () => {
-  for (const [base, expected] of [['node:', components], ['nginxinc/', ['frontend', 'adminfrontend']]]) {
+  for (const [base, expected] of [['node:', components], [config.images.frontend.runtimeBase, ['frontend', 'adminfrontend']]]) {
     const selected = selectArtifacts(files, config, baseline(), { ...services, resolveDigest: ref => `sha256:${(ref.startsWith(base) ? 'f' : 'e').repeat(64)}` });
     assert.deepEqual(components.filter(c => selected[c].changed), expected);
   }
