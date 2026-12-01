@@ -8,6 +8,7 @@ import { createVerticalBuildingRay } from '@/lib/vertical-building-ray';
 import { useStore } from '@nanostores/react';
 import * as Cesium from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
+import { LoaderCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   type ReactNode,
@@ -79,7 +80,6 @@ type Map3DProps = {
   children?: ReactNode;
 };
 
-const LOAD_TIMEOUT_MS = 20000;
 const ADDRESS_SELECTION_BOX_HALF_SIZE_METERS = 100;
 const ADDRESS_SELECTION_TIMEOUT_MS = 5000;
 
@@ -390,8 +390,10 @@ export function Map3D({ children }: Map3DProps) {
   const [terrainProvider, setTerrainProvider] =
     useState<Cesium.TerrainProvider | null>(null);
   const [tilesetUrl, setTilesetUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadState, setLoadState] = useState<'loading' | 'ready' | 'failed'>(
+    'loading',
+  );
+  const initialTiles = useRef({ hadFailure: false, hadVisibleTile: false });
 
   const handleTargetSelection = useCallback(
     (
@@ -440,19 +442,13 @@ export function Map3D({ children }: Map3DProps) {
       })
       .catch((error) => {
         console.error('Kartenressourcen konnten nicht geladen werden:', error);
-        if (!cancelled) setLoadFailed(true);
+        if (!cancelled) setLoadState('failed');
       });
 
     return () => {
       cancelled = true;
     };
   }, []);
-
-  useEffect(() => {
-    if (!loading) return;
-    const timer = setTimeout(() => setLoadFailed(true), LOAD_TIMEOUT_MS);
-    return () => clearTimeout(timer);
-  }, [loading]);
 
   useEffect(() => () => addressFeatureSelectorRef.current.cancel(), []);
 
@@ -543,12 +539,32 @@ export function Map3D({ children }: Map3DProps) {
           <ImageryLayer imageryProvider={baseImageryProvider} />
           {tilesetUrl && (
             <Cesium3DTileset
+              onError={(error) => {
+                console.error(
+                  'Gebäude-Tileset konnte nicht geladen werden:',
+                  error,
+                );
+                setLoadState('failed');
+              }}
+              onTileFailed={(error) => {
+                console.warn(
+                  'Gebäude-Kachel konnte nicht geladen werden:',
+                  error,
+                );
+                initialTiles.current.hadFailure = true;
+              }}
               onAllTilesLoad={() => {
-                setLoading(false);
-                setLoadFailed(false);
+                // Cesium also reports an empty queue when tile requests fail.
+                const { hadFailure, hadVisibleTile } = initialTiles.current;
+                if (loadState !== 'ready' && hadFailure && !hadVisibleTile) {
+                  setLoadState('failed');
+                  return;
+                }
+                setLoadState('ready');
                 addressFeatureSelectorRef.current.markTilesetReady();
               }}
               onTileVisible={(tile) => {
+                initialTiles.current.hadVisibleTile = true;
                 colorBuildingFeatures(tile.content, selectedBuildingId);
                 addressFeatureSelectorRef.current.inspectVisibleTile(tile);
               }}
@@ -609,7 +625,7 @@ export function Map3D({ children }: Map3DProps) {
         />
       )}
       <AnimatePresence>
-        {loading && (
+        {loadState !== 'ready' && (
           <motion.div
             key="loader"
             initial={{ opacity: 1 }}
@@ -617,7 +633,7 @@ export function Map3D({ children }: Map3DProps) {
             transition={{ duration: 0.8, ease: 'easeInOut' }}
             className="absolute inset-0 z-10 flex items-center justify-center bg-white/95 backdrop-blur-md"
           >
-            {loadFailed ? (
+            {loadState === 'failed' ? (
               <div
                 className="flex max-w-sm flex-col items-center gap-3 px-6 text-center"
                 role="alert"
@@ -637,7 +653,11 @@ export function Map3D({ children }: Map3DProps) {
                 </button>
               </div>
             ) : (
-              <div role="status" aria-live="polite">
+              <div className="flex flex-col items-center gap-3" role="status">
+                <LoaderCircle
+                  className="text-primary size-8 motion-safe:animate-spin"
+                  aria-hidden="true"
+                />
                 {t('map.loading')}
               </div>
             )}
