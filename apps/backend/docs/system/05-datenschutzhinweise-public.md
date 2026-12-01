@@ -1,6 +1,6 @@
 # Datenschutzhinweise für das öffentliche Sanierungstool
 
-> **Status:** Entwurf, Stand 5. November 2026  
+> **Status:** Entwurf, Stand 30. November 2026  
 > **Geltungsbereich:** Öffentlicher/bürgerseitiger Teil des Digitalen Energie Zwillings (DEZ)  
 > **Freigabe:** Vor Veröffentlichung durch Betreiber, zuständige Dienststelle und behördlichen Datenschutzbeauftragten zu prüfen. Eckige Klammern kennzeichnen noch zu ergänzende oder verbindlich festzulegende Angaben.
 
@@ -23,7 +23,7 @@ D.-Martin-Luther-Straße 1
 93047 Regensburg  
 Postanschrift: Postfach 11 06 43, 93019 Regensburg  
 Telefon: +49 941 507-1661  
-E-Mail: [Funktionspostfach für das Sanierungstool ergänzen]
+E-Mail: entwicklungsplanung@regensburg.de
 
 ## 2. Behördlicher Datenschutzbeauftragter
 
@@ -59,7 +59,7 @@ Beim Aufruf der Webseite sowie der zugehörigen Programmierschnittstellen könne
 - Hostname sowie technische Angaben zur Weiterleitung an interne Dienste,
 - Informationen über Fehler, Antwortzeiten und sicherheitsrelevante Ereignisse.
 
-Die Anfragen durchlaufen den Webserver des öffentlichen Clients und das Web/API-Gateway Apache APISIX. Das Backend basiert auf Node.js, Fastify und Pino. Die Anwendung wird containerisiert in der CIVITAS/CORE-Umgebung der Stadt Regensburg auf Kubernetes betrieben. Technischer Betreiber dieser Umgebung ist [zuständige Stelle der Stadt Regensburg oder beauftragter Betriebsdienstleister mit Kontaktdaten ergänzen]. Protokolle werden innerhalb der CIVITAS/CORE-Umgebung der Stadt Regensburg über [eingesetzte Log-Aggregation und Zielsystem ergänzen] zusammengeführt.
+Die Anfragen durchlaufen den Webserver des öffentlichen Clients und das Web/API-Gateway Apache APISIX. Das Backend basiert auf Node.js, Fastify und Pino. Die Anwendung wird containerisiert in der CIVITAS/CORE-Umgebung der Stadt Regensburg auf Kubernetes betrieben. Technischer Betreiber dieser Umgebung ist HYPERTEGRITY AG, Lindberghring 1, D-33142 Büren. Protokolle werden innerhalb der CIVITAS/CORE-Umgebung der Stadt Regensburg über [eingesetzte Log-Aggregation und Zielsystem ergänzen] zusammengeführt.
 
 ### Zwecke der technischen Verarbeitung
 
@@ -78,75 +78,61 @@ Die Protokolldaten werden für [konkrete Frist ergänzen] innerhalb der CIVITAS/
 
 ## 5. Lokale Speicherung im Browser
 
-Das Sanierungstool verwendet im öffentlichen Bereich keine Anmelde-Cookies. Für die Wiederaufnahme Ihrer Bearbeitung werden Informationen im Local Storage Ihres Browsers gespeichert. Diese Informationen verbleiben grundsätzlich auf Ihrem Endgerät.
+Das Sanierungstool verwendet im öffentlichen Bereich keine Anmelde-Cookies. Die Berechnung, der Wechsel zwischen Gebäuden, der PDF-Export und die Wiederherstellung über einen Wiederherstellungslink funktionieren auch ohne optionale Speicherung. Ihr Fortschritt wird zunächst nur im Arbeitsspeicher der geöffneten Seite gehalten. Ohne Ihre Einwilligung zur lokalen Speicherung geht er beim Neuladen oder Schließen der Seite verloren.
 
-Folgende Einträge werden verwendet:
+Erst wenn Sie „Fortschritt & Einstellungen“ ausdrücklich erlauben, speichert die Anwendung zusätzlich Informationen im Local Storage Ihres Browsers. Diese Informationen verbleiben auf Ihrem Endgerät. Die Auswahl gilt unabhängig von einer freiwilligen Bereitstellung Ihrer Daten an die Stadt.
 
-| Schlüssel | Inhalt und Zweck | Dauer |
-| --- | --- | --- |
-| `det_meta` | Kennung des zuletzt bearbeiteten Gebäudes und letzter Bearbeitungsschritt | Bis zum Zurücksetzen der Bearbeitung oder Löschen der Websitedaten |
-| `det_building_data_<Gebäude-ID>` | Ausgewähltes Gebäude mit Adresse, Koordinaten und Gebäudemerkmalen; Kameraposition; eingegebene Gebäude-, Heizungs-, Strom- und Kostendaten; ausgewählte Sanierungsmaßnahmen; Bearbeitungsstand | Bis zum Löschen des Gebäudestands oder der Websitedaten, längstens [lokale Ablaufzeit ergänzen] |
-| `map-help-seen` | Merkt, ob die Kartenhilfe bereits angezeigt wurde | Bis zum Löschen der Websitedaten, längstens [lokale Ablaufzeit ergänzen] |
+| Schlüssel                        | Inhalt und Zweck                                                                                                                                                 | Dauer                                                                                |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `det_consent`                    | Technisch notwendige Speicherung Ihrer ausdrücklich bestätigten Datenschutzentscheidung (Zustimmung oder Ablehnung, auch zur Webanalyse), Version und Zeitpunkte | 180 Tage ab Bestätigung; ein bloßer Besuch verlängert die Frist nicht                |
+| `det_meta`                       | Optional: Kennung des zuletzt bearbeiteten Gebäudes und Bearbeitungsschritt                                                                                      | Höchstens 90 Tage; ohne gültigen zugehörigen Gebäudestand wird der Verweis verworfen |
+| `det_building_data_<Gebäude-ID>` | Optional: Gebäude mit Adresse, Koordinaten und Merkmalen, Kameraposition, Eingaben, Sanierungsmaßnahmen und Bearbeitungsstand                                    | 90 Tage ab letzter Fortschrittsspeicherung oder ausdrücklicher Wiederaufnahme        |
+| `map-help-seen`                  | Optional: merkt, ob die Kartenhilfe bereits angezeigt wurde                                                                                                      | 90 Tage ab Erfassung                                                                 |
+| `det_methodology_notice_seen_v1` | Optional: merkt, ob der Methodikhinweis bereits angezeigt wurde                                                                                                  | 90 Tage ab Erfassung                                                                 |
 
-Die Speicherung des Arbeitsstands erfolgt automatisch, nachdem ein Gebäude ausgewählt und die Dateneingabe begonnen wurde. Sie können die gespeicherten Daten über die Einstellungen Ihres Browsers löschen. Werden Browserdaten gemeinsam auf einem Gerät genutzt, können andere Benutzer dieses Geräts den gespeicherten Bearbeitungsstand möglicherweise aufrufen.
+Die optionalen Einträge enthalten Versions- und Ablaufzeitpunkte. Ein bloßes Auslesen oder Öffnen der Webseite verlängert ihre Frist nicht. Abgelaufene Einträge werden nicht wiederhergestellt und bei einem späteren zulässigen Speicherzugriff entfernt. Während die Webseite geschlossen ist, kann sie Daten nicht physisch löschen. Ohne optionale Speicherung merkt sich die geöffnete Seite bereits gesehene Hinweise nur im Arbeitsspeicher.
 
-Die für die ausdrücklich gewünschte Wiederaufnahme der Bearbeitung erforderliche Speicherung und der Zugriff auf diese Informationen erfolgen auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG. Für nicht unbedingt erforderliche Speicherungen holen wir vorab eine Einwilligung nach § 25 Abs. 1 TDDDG ein.
+Sie können das erste Fenster ohne Entscheidung schließen und weiterrechnen. Dabei wird keine Entscheidung gespeichert; beim nächsten Laden der Berechnungsseite fragen wir erneut. Nach Ablauf einer bestätigten Entscheidung ist die optionale Speicherung wieder ausgeschaltet, bis Sie erneut zustimmen. Datenschutz und Impressum sind ohne automatisches Auswahlfenster erreichbar.
+
+Über „Datenschutzeinstellungen“ im Fußbereich können Sie Ihre Auswahl jederzeit ändern. Nicht bestätigte Änderungen werden beim Schließen verworfen. Bei Zustimmung werden auch bereits auf der geöffneten Seite erarbeitete Stände gespeichert. Bei Ablehnung oder Widerruf wird die optionale Speicherung sofort abgeschaltet und die Anwendung entfernt ihre gespeicherten Gebäudestände und Einstellungen; die bestätigte Datenschutzentscheidung bleibt gespeichert. Ihre Arbeit auf der geöffneten Seite bleibt erhalten. Sperrt der Browser den Speicherzugriff oder die Löschung, weist die Anwendung darauf hin und arbeitet im Arbeitsspeicher weiter. Sie können Websitedaten zusätzlich über die Einstellungen Ihres Browsers löschen.
+
+Werden Browserdaten gemeinsam auf einem Gerät genutzt, können andere Benutzer dieses Geräts gespeicherte Bearbeitungsstände möglicherweise aufrufen.
+
+Die technisch notwendige Speicherung Ihrer ausdrücklich bestätigten Datenschutzentscheidung erfolgt auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG. Optionale lokale Speicherung und Zugriffe erfolgen nur mit Ihrer vorherigen Einwilligung gemäß § 25 Abs. 1 TDDDG und, soweit personenbezogene Daten betroffen sind, Art. 6 Abs. 1 Buchst. a DSGVO. Ein Widerruf wirkt für die Zukunft.
 
 ## 6. Gebäudeauswahl, Datenquellen, Adresssuche und 3D-Karte
 
 ### Adresssuche
 
-Für die Adresssuche wird eine aus den LoD2-/CityJSON-Adressobjekten aufbereitete
-Adressdatenbank aus dem S3-kompatiblen Datendienst der Stadt Regensburg in den
-Browser geladen. Datenbankformat, interner Speicherort und öffentliche
-Bereitstellungsroute werden über die CIVITAS/CORE-Konfiguration festgelegt und in
-der nachfolgenden Datenquellenübersicht ausgewiesen.
+Für die Adresssuche wird eine aus den LoD2-/CityJSON-Adressobjekten aufbereitete Adressdatenbank aus dem S3-kompatiblen Datendienst der Stadt Regensburg in den Browser geladen. Datenbankformat, interner Speicherort und öffentliche Bereitstellungsroute werden über die CIVITAS/CORE-Konfiguration festgelegt und in der nachfolgenden Datenquellenübersicht ausgewiesen.
 
 Die anschließende Eingabe und Suche nach einer Adresse erfolgt lokal im Browser; die einzelnen Suchbegriffe werden nicht an einen Suchdienst übertragen. Beim Abruf der Adressdatenbank werden in der CIVITAS/CORE-Umgebung der Stadt Regensburg technisch bedingt insbesondere Ihre IP-Adresse, Zeitpunkt, angeforderte Datei sowie Browser- und Verbindungsinformationen verarbeitet.
 
 ### 3D-Gebäude, Gelände und Basiskarte
 
-Die Kartenansicht basiert auf Cesium/Resium. 3D-Gebäude- und Geländedaten werden
-aus dem S3-kompatiblen Datendienst der Stadt Regensburg geladen und über die für
-den DEZ konfigurierte Backend-Route mit Redirect auf den externen Tiles-Dienst
-ausgeliefert. Die TopPlusOpen-Light-Textur für das Terrain wird derzeit direkt
-von einem externen Tile-Endpunkt geladen. Die jeweiligen Bezugs- und
-Bereitstellungsendpunkte sind in der nachfolgenden Übersicht zusammengeführt.
+Die Kartenansicht basiert auf Cesium/Resium. 3D-Gebäude- und Geländedaten werden aus dem S3-kompatiblen Datendienst der Stadt Regensburg geladen und über die für den DEZ konfigurierte Backend-Route mit Redirect auf den externen Tiles-Dienst ausgeliefert. Die TopPlusOpen-Light-Textur für das Terrain wird derzeit direkt von einem externen Tile-Endpunkt geladen. Die jeweiligen Bezugs- und Bereitstellungsendpunkte sind in der nachfolgenden Übersicht zusammengeführt.
 
 Bei jedem Abruf werden in der CIVITAS/CORE-Umgebung der Stadt Regensburg insbesondere IP-Adresse, Zeitpunkt, angeforderte Ressource, Referrer und User-Agent verarbeitet. Die Kartenansicht lädt abhängig von Ausschnitt und Zoomstufe mehrere einzelne Kacheln. Beim Abruf der TopPlusOpen-Light-Terrain-Textur erhält auch der Betreiber von `intergeo38.bayernwolke.de` diese technischen Verbindungsdaten.
 
 Zweck ist die Anzeige des Stadtgebiets, die Gebäudeauswahl und die Vorbelegung von Gebäudemerkmalen. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. e DSGVO in Verbindung mit Art. 4 Abs. 1 BayDSG.
 
-Die Verarbeitung erfolgt in der CIVITAS/CORE-Umgebung der Stadt Regensburg einschließlich des dort angebundenen S3-kompatiblen Datendienstes. Wird die Umgebung durch einen Auftragsverarbeiter betrieben, ist Empfänger [Betreiber, Anschrift, datenschutzrechtliche Rolle, Verarbeitungsort und Löschfrist ergänzen]. Für den externen TopPlusOpen-Light-Tile-Endpunkt sind zusätzlich [Betreiber von `intergeo38.bayernwolke.de`, Anschrift, datenschutzrechtliche Rolle, Verarbeitungsort, Rechtsgrundlage und Löschfrist ergänzen].
+Die Verarbeitung erfolgt in der CIVITAS/CORE-Umgebung der Stadt Regensburg einschließlich des dort angebundenen S3-kompatiblen Datendienstes. Wird die Umgebung durch einen Auftragsverarbeiter betrieben, ist Empfänger HYPERTEGRITY AG, Lindberghring 1, D-33142 Büren. Für den externen TopPlusOpen-Light-Tile-Endpunkt sind zusätzlich [Betreiber von `intergeo38.bayernwolke.de`, Anschrift, datenschutzrechtliche Rolle, Verarbeitungsort, Rechtsgrundlage und Löschfrist ergänzen].
 
 ### Datenquellen, Metadaten und Bereitstellung
 
-Die Übersicht schafft Transparenz über die für Kartenansicht,
-Offline-Anreicherung und Berechnung verwendeten beziehungsweise vorgesehenen
-Datenquellen. Die Angaben orientieren sich in einem begrenzten Mindestumfang an
-DCAT-AP.de. Die vollständige fachlich-technische Spezifikation einschließlich
-stabiler Piveau-Kennungen und offener Abnahmepunkte enthält der
-[Datenquellenkatalog](../architecture/16-data-sources-dcat-piveau.md). Bei
-Abweichungen ist dessen dokumentierter Quellenstand maßgeblich.
+Die Übersicht schafft Transparenz über die für Kartenansicht, Offline-Anreicherung und Berechnung verwendeten beziehungsweise vorgesehenen Datenquellen. Die Angaben orientieren sich in einem begrenzten Mindestumfang an DCAT-AP.de. Die vollständige fachlich-technische Spezifikation einschließlich stabiler Piveau-Kennungen und offener Abnahmepunkte enthält der Datenquellenkatalog unter [von der Stadt Regensburg bereitgestellte URL des Datenquellenkatalogs ergänzen]. Bei Abweichungen ist dessen dokumentierter Quellenstand maßgeblich.
 
-| Datenquelle (`dct:title`) und abgeleitete Bereitstellung | Beschreibung (`dct:description`) und Zweck | Herausgeber (`dct:publisher`) und Lizenz (`dct:license`) | Aktualisierung (`dct:accrualPeriodicity`/`dct:modified`) und Status | Bezug beziehungsweise `dcat:distribution` |
-| --- | --- | --- | --- | --- |
-| 3D-Gebäudemodelle (LoD2) – Stadt Regensburg; daraus 3D Tiles und Adressdatenbank | Amtliche LoD2-Gebäude der Gemeinde Regensburg (`09362000`) mit Gebäude-IDs, 3D-Geometrie, Attributen und Adressen soweit vorhanden; intern nach CityJSON, 3D Tiles und in die Adressdatenbank überführt | Landesamt für Digitalisierung, Breitband und Vermessung (LDBV; Bayerische Vermessungsverwaltung); [CC BY 4.0](http://dcat-ap.de/def/licenses/cc-by/4.0) mit vorgeschriebener Namensnennung | Quellturnus wöchentlich; tatsächlicher DEZ-Übernahmestand je bereitgestelltem Datenstand; Pflichtquelle, aktuell verwendet | Quelle: [Gemeinde-Metalink](https://geodaten.bayern.de/odd/a/lod2/citygml/meta/metalink/09362000.meta4); intern: [CityJSON-Objektpfad], 3D Tiles über [Backend-Route `/api/public/tiles/*`, externe Tiles-URL und S3-Objektpfad ergänzen] sowie [Datenbankformat und öffentliche Route der Adressdatenbank ergänzen] |
-| Digitales Geländemodell 1 m (DGM1) – Auswahl Regensburg | Erdoberfläche ohne Vegetation und Bebauung als Raster mit 1 m Gitterweite für die Terrain-Darstellung; Polygonauswahl ist im Datenquellenkatalog dokumentiert | Landesamt für Digitalisierung, Breitband und Vermessung (LDBV; Bayerische Vermessungsverwaltung); [CC BY 4.0](http://dcat-ap.de/def/licenses/cc-by/4.0) mit vorgeschriebener Namensnennung | Quellaktualisierung losweise; referenzierte Polygonauswahl am 28.07.2026 geprüft; tatsächlichen fachlichen Datenstand ergänzen; produktive Terrain-Aufbereitung noch offen | [DGM1-Produktseite](https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1); ausgewählte GeoTIFF-Kacheln in EPSG:25832 über [öffentliche APISIX-/Terrain-Route und S3-Objektpfad ergänzen] |
-| TopPlusOpen Light – Terrain-Textur für Regensburg | Gekachelte topografische Hintergrundkarte in EPSG:3857 als Textur des DGM1-Terrains; fachlich vom Höhenmodell getrennt | Bundesamt für Kartographie und Geodäsie (BKG); [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0); Quellenvermerk: „Kartendarstellung: © [BKG](https://www.bkg.bund.de) (`{JAHR_DES_LETZTEN_DATENBEZUGS}`) [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), [Datenquellen](https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html)“ | Offizieller Quellturnus jährlich; tatsächlichen Datenbezugsstand des Proxy-Dienstes ergänzen; aktuell für die Terrain-Darstellung verwendet | Externer Tile-Endpunkt `https://intergeo38.bayernwolke.de/betty/g_topopluslight/{z}/{x}/{y}`; die Anwendung übermittelt dabei technisch bedingt Verbindungsdaten an den Betreiber von `intergeo38.bayernwolke.de` |
-| Baualtersklassen | Polygonale Baualtersklassen im GeoPackage zur optionalen Ableitung eines Baujahrs | [Originalherausgeber und Nutzungsrecht ergänzen] | [Turnus und Datenstand ergänzen]; optionale technische Integration vorhanden | Separat gelieferter Link beziehungsweise Archiv; dauerhafte Bezugs-URL und internen Objektpfad ergänzen |
-| Geothermiepotenzial | Vom Auftraggeber bereitgestellte Potenzialdaten; ausgewertet werden ausschließlich die tatsächlich gelieferten Merkmale, Kollektor und Sonde sind nicht enthalten; Schema und Einheiten sind noch zu bestätigen | [Originalherausgeber und Nutzungsrecht ergänzen] | [Turnus und Datenstand ergänzen]; technische Integration vorhanden | Separat gelieferter Link beziehungsweise Archiv; Format, dauerhafte Bezugs-URL und internen Objektpfad ergänzen |
-| Solarpotenzial (PV) | Vorgesehene Solarattribute und Textur für Dachflächen; Umfang und Detailgrad noch in Klärung | [Originalherausgeber und Nutzungsrecht ergänzen] | [Turnus und Datenstand ergänzen]; noch nicht implementiert | Separat gelieferter Link beziehungsweise Archiv; Format, dauerhafte Bezugs-URL und internen Objektpfad ergänzen |
-| Kostendaten | Vorgesehene Referenzwerte für Investitionskosten und Wirtschaftlichkeit | [Konkreten Datensatz, Herausgeber und Lizenz ergänzen] | Turnus offen; noch nicht vorliegend | Keine Distribution vorhanden |
-| DEZ-Berechnungskonfiguration | Versionierte Kataloge, Grenzwerte, Faktoren und Regeln für die energetische Berechnung | Stadt Regensburg; [Lizenz beziehungsweise Nutzungsbedingungen ergänzen] | Bei fachlicher Freigabe einer neuen Version | JSON über `GET /api/public/config/active` |
+| Datenquelle (`dct:title`) und abgeleitete Bereitstellung                         | Beschreibung (`dct:description`) und Zweck                                                                                                                                                                      | Herausgeber (`dct:publisher`) und Lizenz (`dct:license`)                                                                                                                                                                                                                                                                                                                                                            | Aktualisierung (`dct:accrualPeriodicity`/`dct:modified`) und Status                                                                                                        | Bezug beziehungsweise `dcat:distribution`                                                                                                                                                                                                                                                                            |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3D-Gebäudemodelle (LoD2) – Stadt Regensburg; daraus 3D Tiles und Adressdatenbank | Amtliche LoD2-Gebäude der Gemeinde Regensburg (`09362000`) mit Gebäude-IDs, 3D-Geometrie, Attributen und Adressen soweit vorhanden; intern nach CityJSON, 3D Tiles und in die Adressdatenbank überführt         | Landesamt für Digitalisierung, Breitband und Vermessung (LDBV; Bayerische Vermessungsverwaltung); [CC BY 4.0](http://dcat-ap.de/def/licenses/cc-by/4.0) mit vorgeschriebener Namensnennung                                                                                                                                                                                                                          | Quellturnus wöchentlich; tatsächlicher DEZ-Übernahmestand je bereitgestelltem Datenstand; Pflichtquelle, aktuell verwendet                                                 | Quelle: [Gemeinde-Metalink](https://geodaten.bayern.de/odd/a/lod2/citygml/meta/metalink/09362000.meta4); intern: [CityJSON-Objektpfad], 3D Tiles über [Backend-Route `/api/public/tiles/*`, externe Tiles-URL und S3-Objektpfad ergänzen] sowie [Datenbankformat und öffentliche Route der Adressdatenbank ergänzen] |
+| Digitales Geländemodell 1 m (DGM1) – Auswahl Regensburg                          | Erdoberfläche ohne Vegetation und Bebauung als Raster mit 1 m Gitterweite für die Terrain-Darstellung; Polygonauswahl ist im Datenquellenkatalog dokumentiert                                                   | Landesamt für Digitalisierung, Breitband und Vermessung (LDBV; Bayerische Vermessungsverwaltung); [CC BY 4.0](http://dcat-ap.de/def/licenses/cc-by/4.0) mit vorgeschriebener Namensnennung                                                                                                                                                                                                                          | Quellaktualisierung losweise; referenzierte Polygonauswahl am 28.07.2026 geprüft; tatsächlichen fachlichen Datenstand ergänzen; produktive Terrain-Aufbereitung noch offen | [DGM1-Produktseite](https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1); ausgewählte GeoTIFF-Kacheln in EPSG:25832 über [öffentliche APISIX-/Terrain-Route und S3-Objektpfad ergänzen]                                                                                                               |
+| TopPlusOpen Light – Terrain-Textur für Regensburg                                | Gekachelte topografische Hintergrundkarte in EPSG:3857 als Textur des DGM1-Terrains; fachlich vom Höhenmodell getrennt                                                                                          | Bundesamt für Kartographie und Geodäsie (BKG); [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0); Quellenvermerk: „Kartendarstellung: © [BKG](https://www.bkg.bund.de) (`{JAHR_DES_LETZTEN_DATENBEZUGS}`) [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), [Datenquellen](https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html)“ | Offizieller Quellturnus jährlich; tatsächlichen Datenbezugsstand des Proxy-Dienstes ergänzen; aktuell für die Terrain-Darstellung verwendet                                | Externer Tile-Endpunkt `https://intergeo38.bayernwolke.de/betty/g_topopluslight/{z}/{x}/{y}`; die Anwendung übermittelt dabei technisch bedingt Verbindungsdaten an den Betreiber von `intergeo38.bayernwolke.de`                                                                                                    |
+| Baualtersklassen                                                                 | Polygonale Baualtersklassen im GeoPackage zur optionalen Ableitung eines Baujahrs                                                                                                                               | [Originalherausgeber und Nutzungsrecht ergänzen]                                                                                                                                                                                                                                                                                                                                                                    | [Turnus und Datenstand ergänzen]; optionale technische Integration vorhanden                                                                                               | Separat gelieferter Link beziehungsweise Archiv; dauerhafte Bezugs-URL und internen Objektpfad ergänzen                                                                                                                                                                                                              |
+| Geothermiepotenzial                                                              | Vom Auftraggeber bereitgestellte Potenzialdaten; ausgewertet werden ausschließlich die tatsächlich gelieferten Merkmale, Kollektor und Sonde sind nicht enthalten; Schema und Einheiten sind noch zu bestätigen | [Originalherausgeber und Nutzungsrecht ergänzen]                                                                                                                                                                                                                                                                                                                                                                    | [Turnus und Datenstand ergänzen]; technische Integration vorhanden                                                                                                         | Separat gelieferter Link beziehungsweise Archiv; Format, dauerhafte Bezugs-URL und internen Objektpfad ergänzen                                                                                                                                                                                                      |
+| Kostendaten                                                                      | Vorgesehene Referenzwerte für Investitionskosten und Wirtschaftlichkeit                                                                                                                                         | [Konkreten Datensatz, Herausgeber und Lizenz ergänzen]                                                                                                                                                                                                                                                                                                                                                              | Turnus offen; noch nicht vorliegend                                                                                                                                        | Keine Distribution vorhanden                                                                                                                                                                                                                                                                                         |
+| DEZ-Berechnungskonfiguration                                                     | Versionierte Kataloge, Grenzwerte, Faktoren und Regeln für die energetische Berechnung                                                                                                                          | Stadt Regensburg; [Lizenz beziehungsweise Nutzungsbedingungen ergänzen]                                                                                                                                                                                                                                                                                                                                             | Bei fachlicher Freigabe einer neuen Version                                                                                                                                | JSON über `GET /api/public/config/active`                                                                                                                                                                                                                                                                            |
 
-Für das DCAT-AP.de-Mapping gilt: Titel wird als `dct:title`, Beschreibung als
-`dct:description`, Herausgeber als `dct:publisher` und Lizenz als `dct:license`
-geführt. `dct:accrualPeriodicity` beschreibt den Quellturnus, `dct:modified` den
-tatsächlich verwendeten Stand. Bereitstellungen werden als `dcat:Distribution`
-mit den erforderlichen Zugriffs-, Format- und Lizenzangaben modelliert. Der
-betriebliche Nutzungsstatus im DEZ ist kein Ersatz für
-`dcatap:availability`.
+Für das DCAT-AP.de-Mapping gilt: Titel wird als `dct:title`, Beschreibung als `dct:description`, Herausgeber als `dct:publisher` und Lizenz als `dct:license` geführt. `dct:accrualPeriodicity` beschreibt den Quellturnus, `dct:modified` den tatsächlich verwendeten Stand. Bereitstellungen werden als `dcat:Distribution` mit den erforderlichen Zugriffs-, Format- und Lizenzangaben modelliert. Der betriebliche Nutzungsstatus im DEZ ist kein Ersatz für `dcatap:availability`.
 
 ## 7. Energetische Berechnung
 
@@ -161,7 +147,7 @@ Die energetische Berechnung wird mit dem projektbezogenen Energie-Berechnungsker
 - daraus berechnete Energiebedarfe, Kosten, CO₂-Werte und Effizienzklassen,
 - verwendete Version der Berechnungskonfiguration.
 
-Ohne Ihre freiwillige Einwilligung zur Bereitstellung der Daten werden diese Angaben nicht an das Backend der Stadt übermittelt. Sie verbleiben im Local Storage und im Arbeitsspeicher Ihres Browsers.
+Ohne Ihre freiwillige Einwilligung zur Bereitstellung der Daten werden diese Angaben nicht an das Backend der Stadt übermittelt. Sie verbleiben im Arbeitsspeicher Ihres Browsers und werden nur mit gesonderter Einwilligung zusätzlich im Local Storage gespeichert (Abschnitt 5).
 
 Die Ergebnisse sind eine unverbindliche Orientierung und keine automatisierte Entscheidung mit rechtlicher oder ähnlich erheblicher Wirkung im Sinne des Art. 22 DSGVO.
 
@@ -193,14 +179,14 @@ Es werden im Bürgerbereich kein Name, kein Benutzerkonto und keine E-Mail-Adres
 
 Gebäudedaten sind wertvolle Daten – nicht für das einzelne Gebäude, sondern vor allem in aggregierter Form. Der größte Nutzen liegt im Aufbau eines immer genaueren Abbilds von Gebäudebestand und seiner Sanierungspotenziale.
 
-| Anwendungsfall | Genutzte Daten | Mehrwert |
-| --- | --- | --- |
-| Wärmebedarfsanalyse | Bauliche, energetische und versorgungstechnische Gebäudeparameter<br>(z.B. Alter, Sanierungszustand, Versorgungsart, …) | Abschätzung des heutigen Wärmebedarfs – realistischere Annahmen ggü. Standardannahmen |
-| Potenzialanalyse | Bauliche, energetische und versorgungstechnische Gebäudeparameter | Ermittlung der technisch erreichbaren Energieeinsparung |
-| Wärmenetzplanung | Versorgungstechnische Gebäudeparameter | Identifikation geeigneter Gebiete für Wärmenetze<br>Interesse an Netzanschluss ermitteln |
-| Transformationsplanung | Anlagenalter der wärmeerzeugenden Komponenten | Abschätzung, wann viele Heizungen ohnehin ersetzt werden müssen.<br>Aufbau eines Sanierungspfads |
-| Planung von Förder- und Beratungsprogramme | Bauliche und energetische und versorgungstechnische Gebäudeparameter | Zielgerichtete Förder- und Beratungsangebote |
-| Klimaschutzcontrolling | Bauliche und energetische und versorgungstechnische Gebäudeparameter | Abschätzung der CO₂-Minderung durch Maßnahmen |
+| Anwendungsfall                             | Genutzte Daten                                                                                                       | Mehrwert                                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Wärmebedarfsanalyse                        | Bauliche, energetische und versorgungstechnische Gebäudeparameter (z.B. Alter, Sanierungszustand, Versorgungsart, …) | Abschätzung des heutigen Wärmebedarfs – realistischere Annahmen ggü. Standardannahmen         |
+| Potenzialanalyse                           | Bauliche, energetische und versorgungstechnische Gebäudeparameter                                                    | Ermittlung der technisch erreichbaren Energieeinsparung                                       |
+| Wärmenetzplanung                           | Versorgungstechnische Gebäudeparameter                                                                               | Identifikation geeigneter Gebiete für Wärmenetze; Interesse an Netzanschluss ermitteln        |
+| Transformationsplanung                     | Anlagenalter der wärmeerzeugenden Komponenten                                                                        | Abschätzung, wann viele Heizungen ohnehin ersetzt werden müssen; Aufbau eines Sanierungspfads |
+| Planung von Förder- und Beratungsprogramme | Bauliche und energetische und versorgungstechnische Gebäudeparameter                                                 | Zielgerichtete Förder- und Beratungsangebote                                                  |
+| Klimaschutzcontrolling                     | Bauliche und energetische und versorgungstechnische Gebäudeparameter                                                 | Abschätzung der CO₂-Minderung durch Maßnahmen                                                 |
 
 **Verzeichnis möglicher Verarbeitungstätiger:**
 
@@ -221,13 +207,13 @@ Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.
 
 ### Speicherdauer
 
-Einreichungen werden bis [fachlich und rechtlich freigegebene Regelfrist ergänzen] in der Produktivdatenbank der Stadt Regensburg gespeichert. Danach werden sie gelöscht oder so anonymisiert, dass kein Personenbezug mehr hergestellt werden kann. Datenbanktechnologie, Betriebsmodell und Speicherort sind [von der Stadt Regensburg eingesetzte Datenbanktechnologie, verantwortlichen Betreiber und Hostingort ergänzen]. Abgeleitete Gebäudedaten und Sicherungskopien werden [Lösch- beziehungsweise Anonymisierungsverfahren sowie Aufbewahrungsfristen der Produktivdatenbank und ihrer Sicherungskopien ergänzen].
+Die Speicherdauer wird nicht durch eine automatische Regellöschung begrenzt. Einreichungen werden bis zur Löschung über den individuellen Löschlink oder Löschung durch die Stadt Regensburg gespeichert. Danach werden sie gelöscht oder so anonymisiert, dass kein Personenbezug mehr hergestellt werden kann. Datenbanktechnologie, Betriebsmodell und Speicherort sind [von der Stadt Regensburg eingesetzte Datenbanktechnologie, verantwortlichen Betreiber und Hostingort ergänzen]. Abgeleitete Gebäudedaten und Sicherungskopien werden [Lösch- beziehungsweise Anonymisierungsverfahren sowie Aufbewahrungsfristen der Produktivdatenbank und ihrer Sicherungskopien ergänzen].
 
 ## 9. Löschung einer freiwilligen Einreichung
 
 Für jede gespeicherte Einreichung erzeugt das Backend einen zufälligen Lösch-Token. Gespeichert wird nur ein daraus berechneter Prüfwert (SHA-256-Hash), nicht der Token selbst. Der PDF-Bericht enthält den Link zur Löschseite; der Token steht darin im URL-Fragment, das Ihr Browser nicht an Server überträgt. Die Löschung erfolgt zweistufig: Zuerst wird der zufällige Löschlink aufgerufen, anschließend muss die Löschung in einem Bestätigungsdialog ausdrücklich bestätigt werden.
 
-Die Löschseite wird vom Public-Frontend angezeigt. Sie prüft beim Backend ausschließlich, ob die Einreichung noch verfügbar ist, und zeigt erst dann den Bestätigungsdialog. Erst die ausdrückliche Bestätigung sendet eine Löschanfrage; der vorherige Seiten- und Statusabruf verändert keine Daten. Fehlende, ungültige und bereits verwendete Tokens werden gleich behandelt. Ein zusätzlicher Adressabgleich findet nicht statt. Die Löschung über den Löschlink bleibt möglich, solange die Einreichung gespeichert ist; sie läuft nicht ab. Ein Ablauf des Links führt nicht zur Löschung Ihrer Daten. Wie lange Einreichungen gespeichert werden, richtet sich allein nach der Speicherdauer in Abschnitt 8.
+Die Löschseite wird vom Public-Frontend angezeigt. Sie prüft beim Backend ausschließlich, ob die Einreichung noch verfügbar ist, und zeigt erst dann den Bestätigungsdialog. Erst die ausdrückliche Bestätigung sendet eine Löschanfrage; der vorherige Seiten- und Statusabruf verändert keine Daten. Fehlende, ungültige und bereits verwendete Tokens werden gleich behandelt. Ein zusätzlicher Adressabgleich findet nicht statt.
 
 Nach erfolgreicher Prüfung werden der Einreichungsdatensatz und daraus abgeleitete personenbezogene Gebäudedaten aus der Produktivdatenbank gelöscht. Zugehörige Sicherungskopien werden nach Ablauf des regulären Backupzyklus von [Frist ergänzen] überschrieben beziehungsweise gelöscht.
 
@@ -259,7 +245,7 @@ Dabei werden insbesondere IP-Adresse, Zeitpunkt, Challenge-Daten, Prüfergebnis 
 
 ## 12. Webanalyse mit Matomo
 
-Wir verwenden Matomo zur statistischen Auswertung der Nutzung des Sanierungstools. Die Matomo-Instanz wird unter `https://matomo.det.[Domain des Sanierungstools ergänzen]` als eigener Dienst mit eigener Datenbank in der CIVITAS/CORE-Umgebung der Stadt Regensburg betrieben. Technischer Betreiber ist der in Abschnitt 4 genannte Betreiber dieser Umgebung. Fachlich zuständig ist [zuständige Stelle der Stadt Regensburg ergänzen]. Eine Übermittlung der Analysedaten an Matomo Cloud findet nicht statt.
+Wir verwenden Matomo zur statistischen Auswertung der Nutzung des Sanierungstools. Die Matomo-Instanz wird unter `https://matomo.det.[Domain des Sanierungstools ergänzen]` als eigener Dienst mit eigener Datenbank in der CIVITAS/CORE-Umgebung der Stadt Regensburg betrieben. Technischer Betreiber ist der in Abschnitt 4 genannte Betreiber dieser Umgebung. Fachlich zuständig ist die in Abschnitt 1 genannte zuständige Dienststelle (Stadt Regensburg, Amt für Stadtentwicklung, Abteilung Entwicklungsplanung). Eine Übermittlung der Analysedaten an Matomo Cloud findet nicht statt.
 
 ### Einwilligung und Widerruf
 
@@ -329,13 +315,13 @@ Die für das Sanierungstool benötigten Schriftarten werden innerhalb der CIVITA
 
 ## 14. Feedback
 
-> **Noch nicht vollständig implementiert:** Die Übermittlung von Feedback an das Zielsystem ist derzeit nicht aktiv. Vor der Aktivierung müssen Zielsystem, Empfänger, Übertragungsweg, Betriebsverantwortung und Löschfrist festgelegt werden.
-
-Sobald die Feedback-Funktion vollständig verfügbar ist und Sie sie nutzen, verarbeiten wir die von Ihnen ausgewählte Kategorie, Ihre Nachricht und – nur wenn Sie eine Rückmeldung wünschen – Ihre freiwillig angegebene E-Mail-Adresse. Hinzu kommen Zeitpunkt und technisch erforderliche Verbindungsdaten.
+Über das Feedback-Formular im Fußbereich und auf der Ergebnisseite können Sie uns Rückmeldungen zum Sanierungstool senden. Dabei verarbeiten wir die von Ihnen ausgewählte Kategorie, Ihre Nachricht und – nur wenn Sie eine Rückmeldung wünschen – Ihre freiwillig angegebene E-Mail-Adresse. Hinzu kommen Zeitpunkt und technisch erforderliche Verbindungsdaten; für den Schutz vor automatisierten Zugriffen gilt Abschnitt 11.
 
 Die Daten werden ausschließlich zur Bearbeitung des Feedbacks und zur Verbesserung des Sanierungstools verwendet. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. e DSGVO in Verbindung mit Art. 4 Abs. 1 BayDSG; soweit die Bearbeitung ausschließlich auf Ihrer freiwilligen Kontaktaufnahme beruht, Art. 6 Abs. 1 Buchst. a DSGVO.
 
-Nach der Aktivierung ist Empfänger [zuständige Stelle beziehungsweise Ticketsystem in CIVITAS/CORE ergänzen]. Feedbackdaten werden nach Abschluss der Bearbeitung, spätestens nach [Löschfrist ergänzen], gelöscht. Die optionale E-Mail-Adresse wird nur für die gewünschte Rückmeldung verwendet.
+Ihr Feedback wird in der Produktivdatenbank der Stadt Regensburg gespeichert (Abschnitt 8). Zusätzlich wird eine Benachrichtigung per E-Mail an entwicklungsplanung@regensburg.de versendet. Sie enthält Kategorie, Zeitpunkt, Nachricht, eine Feedback-Kennung und – falls angegeben – Ihre E-Mail-Adresse, damit direkt geantwortet werden kann. Der Versand erfolgt über den Mailserver der CIVITAS/CORE-Umgebung der Stadt Regensburg; dessen Betreiber ist HYPERTEGRITY AG (Abschnitt 4).
+
+Empfänger ist die in Abschnitt 1 genannte zuständige Dienststelle (Stadt Regensburg, Amt für Stadtentwicklung, Abteilung Entwicklungsplanung). Im Verwaltungsbereich des Sanierungstools können nur ausdrücklich dafür berechtigte Personen das Feedback einsehen. Die optionale E-Mail-Adresse wird nur für die gewünschte Rückmeldung verwendet.
 
 ## 15. Empfänger und Auftragsverarbeiter
 
@@ -343,13 +329,8 @@ Innerhalb der Stadt Regensburg erhalten nur Stellen und Beschäftigte Zugriff, d
 
 Als externe Empfänger beziehungsweise Auftragsverarbeiter kommen nach der aktuellen Architektur in Betracht:
 
-- [zuständige Stelle der Stadt Regensburg oder vollständiger Name und Anschrift des beauftragten CIVITAS/CORE-Betreibers einschließlich datenschutzrechtlicher Rolle],
-- [vollständiger Name und Anschrift des Entwicklungs- beziehungsweise Betriebsdienstleisters einschließlich vertraglicher Rolle],
-- [Betreiber des S3-kompatiblen Datendienstes der Stadt Regensburg einschließlich Hostingort],
-- [Betreiber und Technologie der Produktivdatenbank der Stadt Regensburg],
-- [Anbieter beziehungsweise Betreiber der Kubernetes-, Backup- und Log-Plattform der Stadt Regensburg],
-- [vollständiger Name, Anschrift und datenschutzrechtliche Rolle des Betreibers von `intergeo38.bayernwolke.de` als Bereitsteller der TopPlusOpen-Light-Terrain-Textur],
-- [Betreiber der Matomo-Instanz innerhalb der CIVITAS/CORE-Umgebung der Stadt Regensburg].
+- HYPERTEGRITY AG, Lindberghring 1, D-33142 Büren, als technischer Betreiber der CIVITAS/CORE-Umgebung der Stadt Regensburg,
+- [vollständiger Name, Anschrift und datenschutzrechtliche Rolle des Betreibers von `intergeo38.bayernwolke.de` als Bereitsteller der TopPlusOpen-Light-Terrain-Textur].
 
 Eine Offenlegung kann außerdem erfolgen, wenn die Stadt Regensburg hierzu gesetzlich verpflichtet ist. Eine Übermittlung freiwilliger Einreichungen an Stellio findet nicht statt.
 
