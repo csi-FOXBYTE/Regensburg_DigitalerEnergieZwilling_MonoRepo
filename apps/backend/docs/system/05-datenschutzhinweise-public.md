@@ -1,6 +1,6 @@
 # Datenschutzhinweise für das öffentliche Sanierungstool
 
-> **Status:** Entwurf, Stand 5. November 2026  
+> **Status:** Entwurf, Stand 3. Dezember 2026  
 > **Geltungsbereich:** Öffentlicher/bürgerseitiger Teil des Digitalen Energie Zwillings (DEZ)  
 > **Freigabe:** Vor Veröffentlichung durch Betreiber, zuständige Dienststelle und behördlichen Datenschutzbeauftragten zu prüfen. Eckige Klammern kennzeichnen noch zu ergänzende oder verbindlich festzulegende Angaben.
 
@@ -117,7 +117,14 @@ Bei jedem Abruf werden in der CIVITAS/CORE-Umgebung der Stadt Regensburg insbeso
 
 Zweck ist die Anzeige des Stadtgebiets, die Gebäudeauswahl und die Vorbelegung von Gebäudemerkmalen. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. e DSGVO in Verbindung mit Art. 4 Abs. 1 BayDSG.
 
-Die Verarbeitung erfolgt in der CIVITAS/CORE-Umgebung der Stadt Regensburg einschließlich des dort angebundenen S3-kompatiblen Datendienstes. Wird die Umgebung durch einen Auftragsverarbeiter betrieben, ist Empfänger [Betreiber, Anschrift, datenschutzrechtliche Rolle, Verarbeitungsort und Löschfrist ergänzen]. Für den externen TopPlusOpen-Light-Tile-Endpunkt sind zusätzlich [Betreiber von `intergeo38.bayernwolke.de`, Anschrift, datenschutzrechtliche Rolle, Verarbeitungsort, Rechtsgrundlage und Löschfrist ergänzen].
+Die Verarbeitung erfolgt in der CIVITAS/CORE-Umgebung der Stadt Regensburg einschließlich des dort angebundenen S3-kompatiblen Datendienstes. Wird die Umgebung durch einen Auftragsverarbeiter betrieben, ist Empfänger [Betreiber, Anschrift, datenschutzrechtliche Rolle, Verarbeitungsort und Löschfrist ergänzen]. Betreiber des externen TopPlusOpen-Light-Tile-Endpunkts `intergeo38.bayernwolke.de` und damit zusätzlicher Empfänger ist:
+
+Landesamt für Digitalisierung, Breitband und Vermessung  
+Alexandrastraße 4  
+80538 München  
+Telefon: +49 89 2129-1111  
+E-Mail: service@geodaten.bayern.de  
+Website: [www.ldbv.bayern.de](https://www.ldbv.bayern.de)
 
 ### Datenquellen, Metadaten und Bereitstellung
 
@@ -348,7 +355,7 @@ Als externe Empfänger beziehungsweise Auftragsverarbeiter kommen nach der aktue
 - [Betreiber des S3-kompatiblen Datendienstes der Stadt Regensburg einschließlich Hostingort],
 - [Betreiber und Technologie der Produktivdatenbank der Stadt Regensburg],
 - [Anbieter beziehungsweise Betreiber der Kubernetes-, Backup- und Log-Plattform der Stadt Regensburg],
-- [vollständiger Name, Anschrift und datenschutzrechtliche Rolle des Betreibers von `intergeo38.bayernwolke.de` als Bereitsteller der TopPlusOpen-Light-Terrain-Textur],
+- Landesamt für Digitalisierung, Breitband und Vermessung, Alexandrastraße 4, 80538 München, als Betreiber von `intergeo38.bayernwolke.de` und Bereitsteller der TopPlusOpen-Light-Terrain-Textur,
 - [Betreiber der Matomo-Instanz innerhalb der CIVITAS/CORE-Umgebung der Stadt Regensburg].
 
 Eine Offenlegung kann außerdem erfolgen, wenn die Stadt Regensburg hierzu gesetzlich verpflichtet ist. Eine Übermittlung freiwilliger Einreichungen an Stellio findet nicht statt.
@@ -401,4 +408,4 @@ Trotz technischer und organisatorischer Schutzmaßnahmen kann eine Datenübertra
 
 Diese Datenschutzhinweise werden angepasst, wenn sich Funktionen, Datenflüsse, Empfänger oder Rechtsgrundlagen ändern.
 
-Stand: 28. Oktober 2026
+Stand: 03. Dezember 2026
