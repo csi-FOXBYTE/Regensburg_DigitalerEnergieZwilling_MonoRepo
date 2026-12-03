@@ -15,6 +15,14 @@ allowBuilds:
 minimumReleaseAgeExclude:
 - '@csi-foxbyte/*'
 overrides:
+  # Prisma 6 pins an affected Effect release in the migration CLI.
+  'effect@>=3 <3.22.1': ^3.22.1
+  # Minimum secure versions for transitive packages still selected by tooling.
+  'cross-spawn@>=7 <7.1.0': ^7.1.0
+  'glob@>=13.0.5 <14.0.6': ^14.0.6
+  'hono@>=4 <4.13.16': ^4.13.16
+  'minimatch@>=7 <11.0.1': ^11.0.1
+  'yaml@>=1 <1.10.3': ^1.10.3
   '@types/react': 19.2.17
   '@types/react-dom': 19.2.3
   # @mdxeditor/editor 3.x, orval and @hey-api pin js-yaml 4.1.1 exactly;
