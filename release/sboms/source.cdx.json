@@ -7,18 +7,18 @@
       "type": "application",
       "name": "regensburg-web",
       "version": "0.0.0",
-      "bom-ref": "regensburg:source:0f6795a6f8e24f4a7532228d4bc9c370c4d3b1c5",
+      "bom-ref": "regensburg:source:835d9538e3c4b16057ee40db629e066d2d1338ae",
       "licenses": [
         {
           "expression": "LGPL-3.0-or-later"
         }
       ]
     },
-    "timestamp": "2026-12-01T13:53:12.000Z",
+    "timestamp": "2026-12-08T13:07:06.000Z",
     "properties": [
       {
         "name": "regensburg:release-source",
-        "value": "0f6795a6f8e24f4a7532228d4bc9c370c4d3b1c5"
+        "value": "835d9538e3c4b16057ee40db629e066d2d1338ae"
       },
       {
         "name": "regensburg:release-inventory",
@@ -27,5 +27,5 @@
     ]
   },
   "components": [],
-  "serialNumber": "urn:uuid:8296427d-61f0-5d48-9b2f-268045cf6336"
+  "serialNumber": "urn:uuid:12a5ae6f-9a67-5766-9a2b-1569232d982e"
 }
