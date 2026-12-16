@@ -4,6 +4,22 @@ import type { DETInput } from "../../src/types/input/index.js";
 /** Minimal valid config fixture. All year bands align with generalYearBands [{ to: 2000 }, { from: 2000 }]. */
 export function baseConfig(): DETConfig {
   return {
+    costs: {
+      basementCeiling: 1.25,
+      outerWall: 2.25,
+      topFloorCeiling: 3.25,
+      flatRoof: 4.25,
+      pitchedRoofFromAbove: 5.25,
+      pitchedRoofFromBelow: 6.25,
+      entranceDoor: 7.25,
+      windows: 8.25,
+      roofWindows: 9.25,
+      facadeScaffolding: 10.25,
+      baseConstructionPriceIndex: 11.25,
+      currentConstructionPriceIndex: 11.25,
+      source: "Synthetische Testdaten",
+      date: "2026-01-02",
+    },
     general: {
       supportedLocales: ["de"],
       generalYearBands: [{ to: 2000 }, { from: 2000 }],

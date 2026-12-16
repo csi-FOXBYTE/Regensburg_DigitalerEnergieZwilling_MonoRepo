@@ -1,4 +1,5 @@
 import ComunityParameterSection from "@/features/SystemMaintenance/sections/ComunityParameterSection";
+import CostsSection from "@/features/SystemMaintenance/sections/CostsSection";
 import ElectricityTypesSection from "@/features/SystemMaintenance/sections/ElectricityTypesSection";
 import HeatingSurfaceTypesSection from "@/features/SystemMaintenance/sections/HeatingSurfaceTypesSection";
 import HeatingTypesSection from "@/features/SystemMaintenance/sections/HeatingTypesSection";
@@ -11,7 +12,10 @@ import SurfaceTempResistenceSection from "@/features/SystemMaintenance/sections/
 import UgdSection from "@/features/SystemMaintenance/sections/UgdSection";
 import WindowSection from "@/features/SystemMaintenance/sections/WindowSection";
 import { parseSubsidies } from "@/lib/subsidies";
-import type { DETConfig } from "@csi-foxbyte/regensburg_digitalerenergiezwilling_energycalculationcore";
+import {
+  DETCostsConfigSchema,
+  type DETConfig,
+} from "@csi-foxbyte/regensburg_digitalerenergiezwilling_energycalculationcore";
 import CheckIcon from "@mui/icons-material/Check";
 import { Box, Button, Chip, Paper, Typography } from "@mui/material";
 import { useStore } from "@nanostores/react";
@@ -433,7 +437,9 @@ export function ConfigOverview() {
       ),
     [configStore.general.heatedAirVolumeCorrectionFactor],
   );
+  const costsValid = DETCostsConfigSchema.safeParse(configStore.costs).success;
   const canSave =
+    costsValid &&
     yearBandValidation.valid &&
     energyClassValidation.valid &&
     correctionFactorValidation.valid;
@@ -618,6 +624,12 @@ export function ConfigOverview() {
             expandedSections={expandedSections}
             toggleSection={toggleSection}
           />
+          <CostsSection
+            key={selectedConfigFile}
+            configStore={configStore}
+            expandedSections={expandedSections}
+            toggleSection={toggleSection}
+          />
           <FoerderprogrammeSection
             expandedSections={expandedSections}
             toggleSection={toggleSection}
@@ -643,6 +655,9 @@ export function ConfigOverview() {
           {!canSave && (
             <Typography sx={{ color: "error.main" }} variant="body2">
               {[
+                ...(!costsValid
+                  ? ["Sanierungskosten: Bitte die markierten Felder prüfen."]
+                  : []),
                 ...(yearBandValidation.errors.length > 0
                   ? [
                       `Jahresbänder: ${yearBandValidation.errors.map((e) => e.error).join(", ")}`,
