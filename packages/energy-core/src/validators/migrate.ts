@@ -179,12 +179,22 @@ const addDefaultCarrierPriority: ConfigMigrator = {
   },
 };
 
+const addCosts: ConfigMigrator = {
+  id: "add-costs",
+  canFix: (issue) => issue.path === "costs" && issue.message === "Required",
+  migrate: (raw) => {
+    if (!isRecord(raw) || "costs" in raw) return raw;
+    return { ...raw, costs: { ...DEFAULT_CONFIG.costs } };
+  },
+};
+
 const migrators: ConfigMigrator[] = [
   addRecommendedForSystems,
   addHeatingRenovationLabelTemplates,
   addRoofShapeDefaults,
   addThermalBridgeSurcharge,
   addDefaultCarrierPriority,
+  addCosts,
 ];
 
 /**

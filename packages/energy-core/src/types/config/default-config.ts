@@ -1304,6 +1304,23 @@ export const DEFAULT_CONFIG: DETConfig = {
     exteriorWallAreaFactor: 0.2,
     roofAreaFactor: 0.1,
   },
+  // Synthetic placeholders for configuration before a cost dataset is supplied.
+  costs: {
+    basementCeiling: 11.11,
+    outerWall: 22.22,
+    topFloorCeiling: 33.33,
+    flatRoof: 44.44,
+    pitchedRoofFromAbove: 55.55,
+    pitchedRoofFromBelow: 66.66,
+    entranceDoor: 4444.44,
+    windows: 77.77,
+    roofWindows: 88.88,
+    facadeScaffolding: 99.99,
+    baseConstructionPriceIndex: 111.11,
+    currentConstructionPriceIndex: 111.11,
+    source: "Quelle undefiniert",
+    date: new Date().toISOString().slice(0, 10),
+  },
   renovation: {
     heatingRenovations: [
       {

@@ -44,6 +44,8 @@ export type {
 export type { DETBottomFloorConfig } from "./types/config/bottomFloor.js";
 export type { DETWindowsConfig } from "./types/config/windows.js";
 export type { DETRenovationConfig } from "./types/config/renovation.js";
+export type { DETCostsConfig } from "./types/config/costs.js";
+export { DETCostsConfigSchema } from "./types/config/costs.js";
 export type { DETRoofInput } from "./types/input/roof.js";
 export type { DETRoofWindowsInput } from "./types/input/roofWindows.js";
 export type { DETExteriorWallWindowsInput } from "./types/input/exteriorWallWindows.js";
