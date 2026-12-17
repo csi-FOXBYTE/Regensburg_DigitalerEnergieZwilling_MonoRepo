@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 export const RENOVATION_COLUMNS = {
   measure: 'measure',
+  cost: 'cost',
   energyPotential: 'energyPotential',
   savings: 'savings',
 } as const;
@@ -18,16 +19,18 @@ export type RenovationDeltaMap = Record<string, number>;
  * TanStacks Default (`alphanumeric`) macht genau das bei gemischten Werten.
  */
 const signedNumericSort: SortingFn<Renovation> = (rowA, rowB, columnId) =>
-  (rowA.getValue<number>(columnId) ?? 0) - (rowB.getValue<number>(columnId) ?? 0);
+  (rowA.getValue<number>(columnId) ?? 0) -
+  (rowB.getValue<number>(columnId) ?? 0);
 
 /**
- * Die Tabellen rendern ihre Zellen selbst (eine Flex-Zelle statt echter
+ * Die Tabellen rendern ihre Zellen selbst (eine Grid-Zelle statt echter
  * Spalten), deshalb haben diese Spalten kein `cell` - sie existieren nur,
  * damit TanStack sortieren kann.
  */
 export function useRenovationColumns(
   energyMap: RenovationDeltaMap,
   savingsMap: RenovationDeltaMap,
+  costsById?: Record<string, number>,
 ) {
   const { i18n } = useTranslation('energyCalculation');
   const language = i18n.language;
@@ -44,6 +47,12 @@ export function useRenovationColumns(
           }),
       },
       {
+        id: RENOVATION_COLUMNS.cost,
+        accessorFn: (row) => costsById?.[row.id],
+        enableSorting: costsById != null,
+        sortingFn: signedNumericSort,
+      },
+      {
         id: RENOVATION_COLUMNS.energyPotential,
         accessorFn: (row) => energyMap[row.id] ?? 0,
         sortingFn: signedNumericSort,
@@ -54,6 +63,6 @@ export function useRenovationColumns(
         sortingFn: signedNumericSort,
       },
     ],
-    [energyMap, savingsMap, language],
+    [energyMap, savingsMap, costsById, language],
   );
 }

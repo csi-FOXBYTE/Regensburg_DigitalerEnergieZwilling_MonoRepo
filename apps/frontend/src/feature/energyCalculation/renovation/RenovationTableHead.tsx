@@ -3,7 +3,7 @@ import type { Column, Table } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Typography } from '../../../components/ui/typography';
-import { renovationValueColumn } from './RenovationRow';
+import { renovationCellLayout, renovationSubgrid } from './RenovationRow';
 import { RENOVATION_COLUMNS } from './renovationColumns';
 
 function SortButton({
@@ -17,7 +17,13 @@ function SortButton({
 }) {
   const { t } = useTranslation('energyCalculation');
 
-  if (!column) return <span className={className}>{label}</span>;
+  if (!column?.getCanSort()) {
+    return (
+      <Typography as="span" className={`inline-flex ${className}`}>
+        {label}
+      </Typography>
+    );
+  }
 
   const sorted = column.getIsSorted();
   const Icon =
@@ -43,29 +49,33 @@ export function RenovationTableHead({ table }: { table: Table<Renovation> }) {
   const { t } = useTranslation('energyCalculation');
 
   return (
-    <thead>
-      <tr className="bg-neutral-150">
-        <th scope="col" className="w-8">
+    <thead className={renovationSubgrid}>
+      <tr className={`${renovationSubgrid} bg-neutral-150`}>
+        <th scope="col" className="w-8 sm:w-auto">
           <span className="sr-only">{t('renovation.table.selection')}</span>
         </th>
-        <th scope="col" className="px-4 py-3 font-medium">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <th scope="col" className={`${renovationCellLayout} py-3 font-medium`}>
+          <div className="flex flex-col gap-1 sm:contents">
             <SortButton
               column={table.getColumn(RENOVATION_COLUMNS.measure)}
               label={t('renovation.table.measure')}
+              className="sm:col-span-full lg:col-span-1"
             />
-            <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-              <SortButton
-                column={table.getColumn(RENOVATION_COLUMNS.energyPotential)}
-                label={t('renovation.table.energyPotential')}
-                className={`${renovationValueColumn} sm:justify-end`}
-              />
-              <SortButton
-                column={table.getColumn(RENOVATION_COLUMNS.savings)}
-                label={t('renovation.table.savings')}
-                className={`${renovationValueColumn} sm:justify-end`}
-              />
-            </span>
+            <SortButton
+              column={table.getColumn(RENOVATION_COLUMNS.cost)}
+              label={t('renovation.table.cost')}
+              className="sm:col-start-2 sm:justify-end"
+            />
+            <SortButton
+              column={table.getColumn(RENOVATION_COLUMNS.energyPotential)}
+              label={t('renovation.table.energyPotential')}
+              className="sm:justify-end sm:pl-1"
+            />
+            <SortButton
+              column={table.getColumn(RENOVATION_COLUMNS.savings)}
+              label={t('renovation.table.savings')}
+              className="sm:justify-end sm:pl-1"
+            />
           </div>
         </th>
       </tr>

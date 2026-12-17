@@ -327,6 +327,10 @@
     },
     "table": {
       "measure": "Measure",
+      "cost": "Cost",
+      "setupCost": "Site setup costs",
+      "totalCost": "Total cost",
+      "heatingCostsComingSoon": "Costs for heating systems and heating surfaces are coming soon. The total currently excludes them.",
       "energyPotential": "Energy Potential",
       "savings": "Savings Potential",
       "sortBy": "Sort by {{column}}",
