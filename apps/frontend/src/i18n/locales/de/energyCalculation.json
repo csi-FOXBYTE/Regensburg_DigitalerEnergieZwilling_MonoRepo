@@ -327,6 +327,10 @@
     },
     "table": {
       "measure": "Maßnahme",
+      "cost": "Kosten",
+      "setupCost": "Baustellenkosten",
+      "totalCost": "Gesamtkosten",
+      "heatingCostsComingSoon": "Kosten für Heizung und Heizflächen sind bald verfügbar. Sie sind in den Gesamtkosten noch nicht enthalten.",
       "energyPotential": "Energiepotenzial",
       "savings": "Sparpotenzial",
       "sortBy": "Nach {{column}} sortieren",

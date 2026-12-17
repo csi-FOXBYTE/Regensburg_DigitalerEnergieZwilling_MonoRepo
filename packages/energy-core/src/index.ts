@@ -62,7 +62,7 @@ export { resolveKeyedValue } from "./types/keyed-values.js";
 export { resolveInterpolatedNumber } from "./types/interpolated-number.js";
 export { resolveRangeBand, resolveYearBand } from "./types/range-bands.js";
 
-export { calculate } from "./calculate.js";
+export { calculate, calculateRenovationCosts } from "./calculate.js";
 export type { CalculationResult, CalculateOptions, ResolvedDETInput } from "./calculate.js";
 
 export { makeNgsiLdEntity } from "./ngsi-ld.js";

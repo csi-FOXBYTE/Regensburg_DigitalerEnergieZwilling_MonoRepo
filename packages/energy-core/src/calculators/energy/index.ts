@@ -1,6 +1,7 @@
 import { createCalculator } from "../../engine";
 import type { DETConfig } from "../../types/config";
 import type { DETInput } from "../../types/input";
+import type { Renovation } from "../../types/renovation/renovation";
 import buildingInputs from "./resolvers/buildingInputs";
 import buildingGeometry from "./resolvers/buildingGeometry";
 import heatingSystem from "./resolvers/heatingSystem";
@@ -8,6 +9,7 @@ import primaryEnergyCarrier from "./resolvers/primaryEnergyCarrier";
 import heatingDegreeDays from "./resolvers/heatingDegreeDays";
 import ventilationHeatLoss from "./resolvers/ventilationHeatLoss";
 import renovation from "./resolvers/renovation";
+import renovationCosts from "./resolvers/renovationCosts";
 import heatingDemand from "./resolvers/heatingDemand";
 import internalGains from "./resolvers/internalGains";
 import energyDemandSplit from "./resolvers/energyDemandSplit";
@@ -43,6 +45,7 @@ export interface DETCalculatorRegistry {}
 export interface DETCalculatorContext {
   config: DETConfig;
   input: DETInput;
+  selectedRenovations?: readonly Renovation[];
 }
 
 export const DETEnergyCaluclator = createCalculator<
@@ -56,6 +59,7 @@ export const DETEnergyCaluclator = createCalculator<
   heatingDegreeDays,
   ...ventilationHeatLoss,
   ...renovation,
+  ...renovationCosts,
   ...exteriorWallWindowsInputs,
   ...exteriorWallWindowsHeatLoss,
   exteriorWallWindowsHeatingDemand,

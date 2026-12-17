@@ -2,17 +2,25 @@ import { Badge } from '@/components/ui/badge';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-/**
- * Energie- und Sparpotenzial sind Flex-Spans in einer einzigen Tabellenzelle,
- * keine echten Spalten - ohne feste Breite bestimmt jede Zeile ihre eigene und
- * nichts fluchtet untereinander. Header, Zeilen und Summenzeile teilen sich
- * deshalb diese Breite. Ab `sm`, darunter wird ohnehin untereinander gestapelt.
- */
-export const renovationValueColumn = 'sm:w-44 sm:shrink-0';
+// Pass the form's shared column widths through each table and row group.
+export const renovationSubgrid =
+  'sm:col-span-full sm:grid sm:grid-cols-subgrid';
+export const renovationCellLayout =
+  'px-4 sm:col-[2/-1] sm:grid sm:grid-cols-subgrid sm:items-center sm:gap-y-1';
+
+const euro = new Intl.NumberFormat('de-DE', {
+  style: 'currency',
+  currency: 'EUR',
+});
+
+export function formatRenovationCost(cost?: number) {
+  return cost == null ? '—' : euro.format(cost);
+}
 
 export type RenovationRowProps = {
   selectionCell: ReactNode;
   label: string;
+  cost?: number;
   energyDelta: number;
   savings: number;
   recommended?: boolean;
@@ -45,6 +53,7 @@ function deltaColorClass(delta: number) {
 export function RenovationRow({
   selectionCell,
   label,
+  cost,
   energyDelta,
   savings,
   recommended,
@@ -54,11 +63,15 @@ export function RenovationRow({
   const { t: tCommon } = useTranslation('common');
 
   return (
-    <tr className="border-t border-neutral-200 text-base">
-      <td className="w-8 px-4 py-4 align-middle">{selectionCell}</td>
-      <td className="px-4 py-4">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-          <span className="flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+    <tr
+      className={`${renovationSubgrid} items-center border-t border-neutral-200 text-base`}
+    >
+      <td className="w-8 px-4 py-4 align-middle sm:w-auto sm:pr-0">
+        {selectionCell}
+      </td>
+      <td className={`${renovationCellLayout} py-4`}>
+        <div className="flex flex-col gap-1 sm:contents">
+          <span className="flex flex-col items-start gap-1 sm:col-span-full sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 lg:col-span-1">
             <span className="leading-snug">
               {label}
               {info && (
@@ -74,18 +87,18 @@ export function RenovationRow({
               </Badge>
             )}
           </span>
-          <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-            <span
-              className={`whitespace-nowrap sm:text-right ${renovationValueColumn} ${deltaColorClass(energyDelta)}`}
-            >
-              {formatEnergy(energyDelta)}{' '}
-              {tCommon('units.kilowattHoursPerYear')}
-            </span>
-            <span
-              className={`whitespace-nowrap sm:text-right ${renovationValueColumn} ${deltaColorClass(savings)}`}
-            >
-              {formatSavings(savings)} {tCommon('units.eurosPerYear')}
-            </span>
+          <span className="whitespace-nowrap text-black sm:col-start-2 sm:text-right">
+            {formatRenovationCost(cost)}
+          </span>
+          <span
+            className={`whitespace-nowrap sm:pl-1 sm:text-right ${deltaColorClass(energyDelta)}`}
+          >
+            {formatEnergy(energyDelta)} {tCommon('units.kilowattHoursPerYear')}
+          </span>
+          <span
+            className={`whitespace-nowrap sm:pl-1 sm:text-right ${deltaColorClass(savings)}`}
+          >
+            {formatSavings(savings)} {tCommon('units.eurosPerYear')}
           </span>
         </div>
       </td>

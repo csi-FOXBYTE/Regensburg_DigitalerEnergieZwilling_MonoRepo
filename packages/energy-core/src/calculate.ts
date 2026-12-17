@@ -3,6 +3,23 @@ import type { DETInput } from "./types/input/index.js";
 import type { PreRenovationValues } from "./types/input/preRenovation.js";
 import type { EnergyEfficiencyClass } from "./types/energy-efficiency-class.js";
 import { DETEnergyCaluclator } from "./calculators/energy/index.js";
+import { insulationKeys, type Renovation } from "./types/renovation/renovation.js";
+
+export function calculateRenovationCosts(
+  config: DETConfig,
+  input: DETInput,
+  selectedRenovations: readonly Renovation[],
+) {
+  const ctx = DETEnergyCaluclator({ config, input, selectedRenovations });
+  const byId = Object.fromEntries(
+    insulationKeys.map((key) => [`envelope_${key}`, ctx.get(`${key}RenovationCost`)]),
+  );
+  return {
+    byId,
+    constructionSetupCost: ctx.get("constructionSetupCost"),
+    totalRenovationCost: ctx.get("totalRenovationCost"),
+  };
+}
 
 export type ResolvedDETInput = Omit<DETInput, "general" | "outerWall"> & {
   general: DETInput["general"] & {

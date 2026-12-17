@@ -15,7 +15,7 @@ import {
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { InfoTooltipButton } from '../InfoButton';
-import { RenovationRow } from './RenovationRow';
+import { RenovationRow, renovationSubgrid } from './RenovationRow';
 import { RenovationTableHead } from './RenovationTableHead';
 import { useRenovationColumns } from './renovationColumns';
 
@@ -95,11 +95,17 @@ export function RenovationSingleSelectTable({
   });
 
   return (
-    <RadioGroup value={selectedId} onValueChange={handleChange}>
-      <div className="w-full overflow-x-auto">
-        <table className="w-full border-collapse border border-neutral-200 text-sm">
+    <RadioGroup
+      className={`${renovationSubgrid} sm:gap-x-[normal]`}
+      value={selectedId}
+      onValueChange={handleChange}
+    >
+      <div className="w-full overflow-x-auto sm:contents">
+        <table
+          className={`${renovationSubgrid} w-full border-collapse border border-neutral-200 text-sm`}
+        >
           <RenovationTableHead table={table} />
-          <tbody>
+          <tbody className={renovationSubgrid}>
             {table.getRowModel().rows.map((row) => {
               const tooltipText = (t as (key: string, opts: object) => string)(
                 `renovation.tooltips.${row.id}`,
@@ -112,7 +118,7 @@ export function RenovationSingleSelectTable({
                     <RadioGroupItem
                       value={row.id}
                       aria-label={row.original.label}
-                      className="size-5 border-2 border-neutral-550"
+                      className="border-neutral-550 size-5 border-2"
                     />
                   }
                   label={row.original.label}
@@ -132,10 +138,11 @@ export function RenovationSingleSelectTable({
                 <RadioGroupItem
                   value={NONE}
                   aria-label={t('renovation.table.noMeasure')}
-                  className="size-5 border-2 border-neutral-550"
+                  className="border-neutral-550 size-5 border-2"
                 />
               }
               label={t('renovation.table.noMeasure')}
+              cost={0}
               energyDelta={0}
               savings={0}
               info={
